@@ -4,7 +4,7 @@
 # SPECIFICATION: Reads the faculty pages found by the crawler, extracts only
 #                the designated searchable content, and creates the documents
 #                and inverted_index collections.
-# FOR: 4250 Project
+# FOR: CS4250 Search Engine project (Biology department)
 #-------------------------------------------------------------------------
 
 from collections import Counter
