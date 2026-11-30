@@ -80,19 +80,19 @@ def in_scope(url):
 # Pseudocode helpers
 # ---------------------------------------------------------
 def fetch_html(session, url):
-    """Returns the HTML of a page, or None for broken links / non-HTML responses."""
+    """Returns the HTML of a page (html, None), or (None, reason) for broken links / non-HTML responses."""
     try:
         response = session.get(url, timeout=TIMEOUT)
-    except requests.RequestException:
-        return None
+    except requests.RequestException as exc:
+        return None, type(exc).__name__
     if response.status_code != 200:
-        return None
+        return None, f"HTTP {response.status_code}"
     content_type = response.headers.get("Content-Type", "").lower()
     if "html" not in content_type:
-        return None
+        return None, f"Non-HTML content ({content_type or 'missing Content-Type'})"
     if "charset" not in content_type:
         response.encoding = response.apparent_encoding
-    return response.text
+    return response.text, None
 
 
 def extract_links(soup, base_url):
@@ -125,15 +125,13 @@ def crawler(seed, num_targets):
 
     while frontier:
         url = frontier.popleft()                      # frontier.removeFirst()
-        html = fetch_html(session, url)
+        html, err_response = fetch_html(session, url)
         time.sleep(CRAWL_DELAY)
-
         if html is None:                              # broken link: nothing to store or follow
-            print(f"  [broken]  {url}")
+            print(f"  [broken] {err_response} {url}")
             continue
 
         soup = BeautifulSoup(html, "html.parser")
-
         faculty_name = None
         if common.target_page(soup):
             name = common.extract_faculty_name(soup)
