@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------
-# AUTHOR: Eric Kim, Harman Sekhon
+# AUTHOR: Polina Skurikhina, Henry He, Harman Sekhon, Eric Kim
 # FILENAME: crawler.py
 # SPECIFICATION: Breadth-first crawler for the CPP Biological Sciences
 #                department. Follows the project pseudocode: the frontier starts
