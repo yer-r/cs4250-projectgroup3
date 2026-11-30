@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------
-# AUTHOR: Eric Kim, 
+# AUTHOR: Eric Kim, Harman Sekhon
 # FILENAME: common.py
 # SPECIFICATION: Pieces shared by the crawler, indexer and search programs:
 #                the MongoDB connection, text processing, detection of the
